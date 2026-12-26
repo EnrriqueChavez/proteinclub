@@ -1,0 +1,164 @@
+:root {
+  --verde: #134a30;
+  --verde-vivo: #2f7d45;
+  --hoja: #edf5e6;
+  --lima: #b9dd8b;
+  --texto: #20382c;
+  --linea: #d5e3cb;
+  --titulo: "Bricolage Grotesque", system-ui, sans-serif;
+  --radio: 1.25rem;
+  --lado: max(1.25rem, calc((100vw - 74rem) / 2));
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { font: 1.0625rem/1.6 Figtree, system-ui, sans-serif; color: var(--texto); background: #fff; }
+h1, h2, h3, .precio, .marca, .cifras dt { font-family: var(--titulo); font-weight: 600; color: var(--verde); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 4.2vw, 3.1rem); }
+h3 { font-size: 1.45rem; }
+ul, ol { list-style: none; padding: 0; }
+dd { margin: 0; }
+img, svg { display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #e2761b; outline-offset: 3px; }
+main > section { padding: 5rem var(--lado); }
+
+.saltar { position: absolute; left: -999px; }
+.saltar:focus { left: 1rem; top: 1rem; z-index: 30; background: #fff; padding: .75rem 1rem; }
+
+.barra {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .6rem var(--lado);
+  background: #fff; border-bottom: 1px solid var(--linea);
+}
+.marca { padding: .7rem 0; font-size: 1.3rem; text-decoration: none; white-space: nowrap; }
+.barra nav { display: flex; }
+.barra nav a { padding: .7rem .85rem; font-weight: 600; text-decoration: none; }
+.barra nav a:hover { color: var(--verde-vivo); text-decoration: underline; text-underline-offset: .35em; }
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.9rem; padding: .6rem 1.5rem;
+  border-radius: 99px; background: var(--verde); color: #fff;
+  font-weight: 700; text-decoration: none; transition: background .2s;
+}
+.boton:hover { background: var(--verde-vivo); }
+.enlace { padding: .7rem .25rem; font-weight: 700; color: var(--verde); text-underline-offset: .35em; }
+.precio { font-size: 1.7rem; white-space: nowrap; }
+.compra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.25rem; }
+.aviso { max-width: 44rem; margin-top: 1.75rem; font-size: .92rem; }
+
+/* Portada */
+.portada { display: grid; grid-template-columns: 1fr 1.1fr; gap: 2.5rem 4rem; align-items: center; background: var(--hoja); }
+main > .portada { padding-block: 3rem; }
+h1 { font-size: clamp(2.7rem, 5.6vw, 4.7rem); line-height: 1; }
+.portada-texto p { max-width: 30rem; margin: 1.5rem 0 2rem; font-size: 1.2rem; }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; }
+.mosaico { display: grid; grid-template: 1fr 1fr / 1.15fr 1fr; gap: .9rem; height: min(34rem, 62vh); min-height: 26rem; }
+.mosaico a { position: relative; overflow: hidden; border-radius: var(--radio); }
+.mosaico a:first-child { grid-row: span 2; }
+.mosaico img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.mosaico a:first-child img { object-position: 50% 75%; }
+.mosaico a:hover img { transform: scale(1.05); }
+.mosaico span { position: absolute; left: .8rem; bottom: .8rem; padding: .3rem .95rem; border-radius: 99px; background: #fff; color: var(--verde); font-weight: 700; }
+.cifras { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem 2rem; padding-top: 1.75rem; border-top: 1px solid #c4d8b6; }
+.cifras div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .7rem; }
+.cifras dt { font-size: clamp(1.8rem, 3.6vw, 2.7rem); }
+.nota { grid-column: 1 / -1; margin-top: -1.5rem; font-size: .88rem; }
+
+/* Menú */
+#lista-productos, #lista-combos { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin-top: 2.25rem; }
+.producto { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--linea); border-radius: var(--radio); scroll-margin-top: 6rem; }
+.producto > img { width: 100%; height: auto; aspect-ratio: 1.1; object-fit: cover; }
+#batido > img { object-position: 50% 62%; }
+#te > img { object-position: 50% 78%; }
+.producto-texto { display: flex; flex-direction: column; flex: 1; padding: 1.25rem; }
+.producto-texto > p { margin-top: .5rem; }
+.datos { display: flex; flex-wrap: wrap; gap: .4rem; font-size: .88rem; font-weight: 600; color: var(--verde); }
+.datos span { padding: .2rem .7rem; border-radius: 99px; background: var(--hoja); }
+.producto label { display: block; margin-top: 1rem; font-weight: 700; }
+select { display: block; width: 100%; min-height: 2.75rem; margin-top: .3rem; padding: 0 .8rem; font: inherit; font-weight: 400; color: inherit; background: #fff; border: 1px solid #8aa58f; border-radius: .7rem; }
+
+/* Combos */
+.combos { background: var(--verde); color: #e4efe0; }
+.combos h2, .combos .aviso { color: #fff; }
+.combos .boton:focus-visible { outline-color: var(--verde-vivo); }
+.combo { display: flex; flex-direction: column; padding: 1.5rem 1.25rem 1.25rem; border-radius: var(--radio); background: #fff; color: var(--texto); }
+.combo-fotos { display: flex; margin-bottom: 1.25rem; }
+.combo-fotos > * { flex: none; width: 3.9rem; height: 3.9rem; border-radius: 50%; border: 3px solid #fff; object-fit: cover; overflow: hidden; }
+.combo-fotos > * + * { margin-left: -1.2rem; }
+.combo .para { font-weight: 600; color: var(--verde-vivo); }
+.combo h3 { margin: .15rem 0 .4rem; }
+
+/* Extras */
+.extras { display: grid; grid-template-columns: 1fr 1.7fr; gap: 2rem 4rem; }
+.extras h2 { margin-bottom: 1rem; }
+#lista-extras { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+#lista-extras a { display: block; height: 100%; padding: 1rem 0; border-top: 1px solid var(--linea); text-decoration: none; }
+#lista-extras strong { display: block; font-size: 1.15rem; color: var(--verde); }
+#lista-extras a:hover strong { text-decoration: underline; text-underline-offset: .25em; }
+
+/* Beneficios */
+.beneficios { display: grid; grid-template-columns: .8fr 1.2fr; gap: 3rem 4.5rem; align-items: center; background: var(--hoja); }
+.beneficios > img { width: 100%; height: 100%; max-height: 40rem; object-fit: cover; border-radius: var(--radio); }
+.beneficios dl { margin-top: 1.75rem; }
+.beneficios dl div { display: grid; grid-template-columns: 12rem 1fr; gap: .25rem 1.5rem; padding: 1.1rem 0; border-top: 1px solid #c4d8b6; }
+.beneficios dt { font-weight: 700; font-size: 1.12rem; color: var(--verde); }
+
+/* Pasos e información */
+.pasos ol { counter-reset: paso; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 2rem; }
+.pasos li { counter-increment: paso; display: flex; gap: 1rem; font-size: 1.12rem; }
+.pasos li::before { content: counter(paso); flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--lima); color: var(--verde); font: 600 1.25rem var(--titulo); }
+.informacion { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem 4rem; }
+main > .informacion { padding-top: 0; }
+.informacion h2 { font-size: 2rem; margin-bottom: 1.25rem; }
+#ubicacion { scroll-margin-top: 6rem; }
+/* Mapa fijo: el marcador marca el centro, así que no debe poder moverse */
+.mapa { position: relative; height: 17rem; margin: 1.25rem 0; overflow: hidden; border-radius: var(--radio); background: var(--hoja); }
+.mapa iframe { width: 100%; height: 100%; border: 0; pointer-events: none; }
+.mapa svg { position: absolute; left: 50%; top: 50%; width: 2.5rem; transform: translate(-50%, -100%); }
+.mapa .como-llegar { position: absolute; inset: 0; border-radius: inherit; outline-offset: -4px; }
+#ubicacion dt { font-weight: 700; color: var(--verde); }
+details { border-top: 1px solid var(--linea); }
+summary { padding: 1rem 0; font-weight: 700; cursor: pointer; }
+details p { padding-bottom: 1.1rem; }
+
+footer { padding: 2.5rem var(--lado) 6.5rem; background: #0c3421; color: #d6e5d5; font-size: .92rem; }
+footer p { max-width: 46rem; }
+footer p + p { margin-top: .75rem; }
+
+.flotante {
+  position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 20;
+  display: grid; place-items: center; width: 3.75rem; height: 3.75rem;
+  border-radius: 50%; border: 3px solid #fff; background: #128c4a; color: #fff;
+}
+.flotante:hover { background: var(--verde); }
+
+@media (max-width: 1080px) {
+  #lista-productos, #lista-combos { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  main > section { padding-block: 3.25rem; }
+  main > .portada { padding-block: 2rem 2.5rem; }
+  .barra { padding-block: .3rem; }
+  .barra nav a { padding: .7rem .35rem; font-size: .92rem; }
+  .marca { font-size: 1.02rem; }
+  .solo-ancho { display: none; }
+  .portada, .extras, .beneficios, .informacion, .pasos ol { grid-template-columns: 1fr; }
+  .mosaico { height: 21rem; min-height: 0; }
+  .cifras { gap: 1rem; }
+  .cifras div { display: block; line-height: 1.3; }
+  .pasos ol { gap: 1.25rem; }
+  .beneficios > img { height: 17rem; }
+  .beneficios dl div { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  #lista-productos, #lista-combos { grid-template-columns: 1fr; }
+  #lista-extras { column-gap: 1.25rem; }
+  .compra { flex-direction: row-reverse; justify-content: flex-end; gap: 1.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}

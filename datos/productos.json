@@ -1,0 +1,70 @@
+{
+  "local": {
+    "whatsapp": "51991982440",
+    "coordenadas": "-11.97464,-77.11558",
+    "horario": ["8:00 a. m. a 1:00 p. m.", "5:00 p. m. a 9:00 p. m."]
+  },
+  "productos": [
+    {
+      "id": "batido",
+      "nombre": "Batido nutricional",
+      "pedido": "un batido nutricional",
+      "precio": 10,
+      "imagen": "img/batido-chocolate.jpg",
+      "alt": "Batido de chocolate con crema y galleta",
+      "texto": "Fórmula 1 de Herbalife, con vitaminas y minerales.",
+      "datos": ["9 g de proteína", "3 g de fibra"],
+      "sabores": ["Fresa", "Vainilla", "Chocolate", "Cookies & cream", "Naranja", "Dulce de leche", "Chocoavellana", "Choco coco"]
+    },
+    {
+      "id": "te",
+      "nombre": "Té concentrado de hierbas",
+      "pedido": "un té concentrado",
+      "precio": 7,
+      "imagen": "img/te-hielo.jpg",
+      "alt": "Vaso de bebida fría con hielos cayendo",
+      "texto": "Mezcla de té verde y té orange pekoe con malva, hibisco y cardamomo.",
+      "datos": ["Bajo en calorías", "Contiene cafeína"],
+      "sabores": ["Limón", "Durazno", "Frambuesa", "Chai (canela)"]
+    },
+    {
+      "id": "waffle",
+      "nombre": "Waffle de vainilla",
+      "pedido": "un waffle de vainilla",
+      "precio": 18,
+      "imagen": "img/waffle.jpg",
+      "alt": "Waffle con plátano, arándanos y kiwi",
+      "texto": "Cubierto con plátano, arándanos y kiwi.",
+      "datos": ["Con fruta"]
+    },
+    {
+      "id": "pizza",
+      "nombre": "Pizza",
+      "pedido": "una pizza",
+      "precio": 22,
+      "imagen": "img/pizza.jpg",
+      "alt": "Pizza en porciones con jamón, queso y verduras",
+      "texto": "Con jamón, queso y verduras, cortada en porciones.",
+      "datos": ["Con verduras"]
+    }
+  ],
+  "combos": [
+    { "nombre": "Básico", "para": "Para el desayuno", "incluye": ["Té", "Batido"], "precio": 15 },
+    { "nombre": "Té, aloe y fibra", "para": "Para sumar fibra a tu día", "incluye": ["Té", "Aloe", "Fibra activa"], "precio": 20 },
+    { "nombre": "Personalizado", "para": "Para después de entrenar", "incluye": ["Té", "Batido", "Proteína"], "precio": 22 },
+    { "nombre": "Ejecutivo", "para": "El más completo", "incluye": ["Té", "Batido", "Proteína", "Aloe", "Fibra activa"], "precio": 35 }
+  ],
+  "extras": {
+    "precio": 7,
+    "lista": [
+      { "nombre": "Proteína", "texto": "5 g de proteína de soya por porción" },
+      { "nombre": "Fibra", "texto": "5 g de fibra por porción" },
+      { "nombre": "Aloe", "texto": "Bebida refrescante de aloe vera" },
+      { "nombre": "Colágeno", "texto": "Con vitaminas A, C y E" },
+      { "nombre": "Inmune", "texto": "Con vitamina C, vitamina D y zinc" },
+      { "nombre": "Relajante", "texto": "Infusión de toronjil, sin cafeína añadida" },
+      { "nombre": "NRG", "texto": "Té y guaraná, contiene cafeína" },
+      { "nombre": "Té concentrado", "texto": "Contiene cafeína" }
+    ]
+  }
+}

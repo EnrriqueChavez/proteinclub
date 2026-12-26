@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProteinClub: batidos, tés, waffles y pizzas</title>
+<meta name="description" content="ProteinClub, club de nutrición. Batidos con proteína y fibra, tés, waffles y pizzas. Mira el menú con precios y pide por WhatsApp.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23134a30'/><path d='M8 24C7 12 14 7 25 7c0 11-5 18-17 17zM8 24l9-9' fill='%239ed36a' stroke='%23134a30' stroke-width='1.500'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Figtree:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-proteina" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f7dfa6"/><path d="M14 30h28c0 11-6 18-14 18s-14-7-14-18z" fill="#134a30"/><path d="M41 31l13-9" stroke="#134a30" stroke-width="5" stroke-linecap="round"/><path d="M17 30c1-9 6-13 11-13s10 4 11 13z" fill="#fff"/></symbol>
+  <symbol id="i-aloe" viewBox="0 0 64 64"><rect width="64" height="64" fill="#cfe8b6"/><path d="M32 52c-5-14-4-28 0-40 4 12 5 26 0 40z" fill="#2f7d45"/><path d="M30 52C20 46 14 36 13 23c9 6 16 16 17 29zM34 52c10-6 16-16 17-29-9 6-16 16-17 29z" fill="#4f9f4e"/></symbol>
+  <symbol id="i-fibra" viewBox="0 0 64 64"><rect width="64" height="64" fill="#f9cdb4"/><path d="M32 23c-4-4-17-4-17 10 0 11 8 20 13 20 2 0 3-1 4-1s2 1 4 1c5 0 13-9 13-20 0-14-13-14-17-10z" fill="#c9482b"/><path d="M32 23c0-6 3-11 9-12 0 6-3 11-9 12z" fill="#2f7d45"/></symbol>
+</svg>
+
+<a class="saltar" href="#menu">Ir al menú</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio">ProteinClub</a>
+  <nav aria-label="Secciones">
+    <a href="#menu">Menú</a>
+    <a href="#combos">Combos</a>
+    <a href="#beneficios">Beneficios</a>
+    <a class="solo-ancho" href="#ubicacion">Ubicación</a>
+  </nav>
+</header>
+
+<main>
+  <section class="portada" id="inicio">
+    <div class="portada-texto">
+      <h1>Empieza el día con un batido nutritivo</h1>
+      <p>Batidos con proteína y fibra, tés de hierbas, waffles con fruta y pizzas con verduras. Pide por WhatsApp o visítanos.</p>
+      <div class="acciones">
+        <a class="boton" data-wa="Hola, quiero hacer un pedido." href="https://wa.me/">Pedir por WhatsApp</a>
+        <a class="enlace" href="#menu">Ver el menú</a>
+      </div>
+    </div>
+    <div class="mosaico">
+      <a href="#batido"><img src="img/batido-frutas.jpg" width="900" height="1350" alt="Batido de frutos rojos con fresas, moras y plátano flotando encima"><span>Batidos</span></a>
+      <a href="#waffle"><img src="img/waffle.jpg" width="900" height="900" alt="Waffle con plátano, arándanos y kiwi"><span>Waffles</span></a>
+      <a href="#pizza"><img src="img/pizza.jpg" width="900" height="900" alt="Pizza con jamón, queso y verduras"><span>Pizzas</span></a>
+    </div>
+    <dl class="cifras">
+      <div><dt>9 g</dt><dd>de proteína de soya</dd></div>
+      <div><dt>3 g</dt><dd>de fibra</dd></div>
+      <div><dt>90 kcal</dt><dd>preparado con agua</dd></div>
+    </dl>
+    <p class="nota">Por porción de batido Fórmula 1, según el catálogo de Herbalife Perú. Cambia con la preparación y los agregados.</p>
+  </section>
+
+  <section class="menu" id="menu" aria-labelledby="t-menu">
+    <h2 id="t-menu">Nuestro menú</h2>
+    <ul id="lista-productos"></ul>
+    <p class="aviso">El té concentrado contiene cafeína. No recomendado para niños, mujeres embarazadas o en período de lactancia, ni personas sensibles a la cafeína. Los datos de proteína y fibra son por porción de Fórmula 1.</p>
+  </section>
+
+  <section class="combos" id="combos" aria-labelledby="t-combos">
+    <h2 id="t-combos">Combos para cada momento</h2>
+    <ul id="lista-combos"></ul>
+    <p class="aviso">Todos los combos llevan té, que contiene cafeína. No recomendado para niños, mujeres embarazadas o en período de lactancia, ni personas sensibles a la cafeína.</p>
+  </section>
+
+  <section class="extras" id="extras" aria-labelledby="t-extras">
+    <div>
+      <h2 id="t-extras">Hazlo a tu medida</h2>
+      <p>Agrega un extra a tu bebida por <strong id="precio-extra"></strong>. Toca el que quieras para pedirlo.</p>
+      <p class="aviso">El NRG y el té concentrado contienen cafeína. No recomendados para niños, mujeres embarazadas o en período de lactancia, ni personas sensibles a la cafeína.</p>
+    </div>
+    <ul id="lista-extras"></ul>
+  </section>
+
+  <section class="beneficios" id="beneficios" aria-labelledby="t-beneficios">
+    <img src="img/frutas.jpg" width="900" height="1083" alt="" loading="lazy">
+    <div>
+      <h2 id="t-beneficios">Qué aporta lo que tomas</h2>
+      <dl>
+        <div><dt>Proteína de soya</dt><dd>Contiene los 9 aminoácidos esenciales y ayuda a mantener la masa muscular.</dd></div>
+        <div><dt>Fibra</dt><dd>Ayuda al bienestar digestivo y a sentirte satisfecho.</dd></div>
+        <div><dt>Vitaminas y minerales</dt><dd>El batido los incluye, con vitaminas antioxidantes.</dd></div>
+        <div><dt>Hidratación</dt><dd>El té y el aloe se preparan con agua y son bajos en calorías.</dd></div>
+        <div><dt>Energía</dt><dd>La cafeína del té te ayuda a sentirte revitalizado.</dd></div>
+      </dl>
+      <p class="aviso">Información del catálogo de Herbalife Perú. Acompaña estos productos con una alimentación equilibrada y actividad física.</p>
+    </div>
+  </section>
+
+  <section class="pasos" aria-labelledby="t-pasos">
+    <h2 id="t-pasos">Cómo pedir</h2>
+    <ol>
+      <li>Elige tu producto o combo y toca “Pedir”.</li>
+      <li>Se abre WhatsApp con el pedido ya escrito.</li>
+      <li>Envíalo y te confirmamos por ahí mismo.</li>
+    </ol>
+  </section>
+
+  <section class="informacion">
+    <div id="ubicacion">
+      <h2>Visítanos</h2>
+      <dl>
+        <div><dt>Horario</dt><dd id="horario"></dd></div>
+      </dl>
+      <div class="mapa">
+        <iframe id="mapa" title="Mapa con la ubicación de ProteinClub" loading="lazy" tabindex="-1"></iframe>
+        <svg viewBox="0 0 40 52" aria-hidden="true"><path d="M20 51C8 35 2 28 2 19a18 18 0 0 1 36 0c0 9-6 16-18 32z" fill="#c9482b" stroke="#fff" stroke-width="2"/><circle cx="20" cy="19" r="7" fill="#fff"/></svg>
+        <a class="como-llegar" href="#ubicacion" target="_blank" rel="noopener" aria-label="Abrir la ruta en Google Maps"></a>
+      </div>
+      <a class="boton como-llegar" href="#ubicacion" target="_blank" rel="noopener">Cómo llegar</a>
+    </div>
+    <div>
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿El té tiene cafeína?</summary>
+        <p>Sí. No se recomienda para niños, mujeres embarazadas o en período de lactancia, ni personas sensibles a la cafeína.</p>
+      </details>
+      <details>
+        <summary>¿Qué proteína lleva el batido?</summary>
+        <p>La proteína del batido Fórmula 1 proviene principalmente de la soya.</p>
+      </details>
+      <details>
+        <summary>Tengo una alergia, ¿puedo pedir?</summary>
+        <p>Escríbenos antes de pedir y te decimos los ingredientes de cada producto.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Distribuidor Independiente de Herbalife.</strong> Esta no es la página oficial de Herbalife.</p>
+  <p>Los productos Herbalife no tienen el propósito de tratar, curar ni prevenir enfermedad alguna, y han sido formulados y registrados para su consumo por adultos. Revise su etiqueta antes de consumirlos.</p>
+  <p>Imágenes referenciales.</p>
+</footer>
+
+<a class="flotante" data-wa="Hola, quiero hacer un pedido." href="https://wa.me/" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" d="M16 4a12 12 0 0 0-10.300 18.100L4 28l6.100-1.600A12 12 0 1 0 16 4z"/><path fill="currentColor" d="M11.500 9.500c-1.600 1-1.700 3.200-.4 5.600 1.500 2.800 3.700 4.900 6.500 5.900 2.400.9 4.200.2 4.700-1.700l-3.300-1.900-1.500 1.500c-1.800-.8-3.100-2.100-3.900-3.900l1.400-1.500z"/></svg>
+</a>
+
+<noscript><p class="aviso">Activa JavaScript para ver el menú.</p></noscript>
+<script src="js/app.js"></script>
+</body>
+</html>
